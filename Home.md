@@ -8,10 +8,10 @@ This cache will keep the data by indexing it based on the look up queries and wi
 
 ## How to use it?
  * Include the following artifact in your project with the latest version.
-                `<dependency>
-			<groupId>com.github.ledwinson</groupId>
-			<artifactId>nosql-data-cache</artifactId>
-			<version>1.0.0</version>
-		</dependency>`
+                `<dependency>  
+			<groupId>com.github.ledwinson</groupId>  
+			<artifactId>nosql-data-cache</artifactId>  
+			<version>1.0.0</version>  
+		</dependency>  `
  * Now write an implementation for `le.cache.bis.services.DataSourceResolver`
  * 
