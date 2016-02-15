@@ -65,11 +65,14 @@ This cache will keep the data by indexing it based on the look up queries and wi
 `import le.cache.util.Property;`
 `public interface TestSnapshot extends Snapshot {`
 
+    // TI am sure there is pnly one record for this query and employee is an entity liked with membership entity.
     `Membership findByMemberNumberAndTfnAndDob(@Property("memberNumber") String memberNumber, `
             `@Property("superFundGenEmprId") String tfn, @Property(value = "dob", on = "employee") Date dob);`
 
+    
     `Membership findByMemberNumberAndTfnForEmployer(@Property("memberNumber") String memberNumber,  @Property("superFundGenEmprId") String tfn);`
     
+    //expecting multiple results.
     `List<Membership> findByMemberNumberAndTfnForEmployerForDuplicates(@Property("memberNumber") String memberNumber,  @Property("superFundGenEmprId") String tfn);`
 `}`
 
