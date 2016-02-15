@@ -17,6 +17,9 @@ Once you done with the cache,release the cache.
  If yo have large data set to look up a specific data and do some processing with the data, use this cache.    
 This cache will keep the data by indexing it based on the look up queries and will make your data look up simpler and faster. The data source can be a file, database or any other file system. 
 
+## How fast is the data access?
+  With 200K records in cache to look up all records with five look up queries, it took about 150 milli seconds.
+
 ## How to use it?
  * Include the following artifact in your project with the latest version. `com.github.ledwinson:nosql-data-cache`
  * Include package le.cache in your spring configuration @ComponentScan.  `basePackages = {"le.cache"}`
