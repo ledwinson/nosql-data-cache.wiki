@@ -13,6 +13,9 @@ Try this nosql-data-cache and this will simplify the look up.
 This API will help you to load and index the minimal data required to achieve a business process based on the look up queries.  
 
 Once you done with the cache,release the cache.
+
+### Why should I use this? Why can't I leverage from existing cache technologies?
+  This API addresses a special use case. Normally the cache APIs works by caching the results of a particular query after loading the results for the first time from database. We don't want to make this queries once the business processing is started. In our case, we load the entire data initially and make the queries to this in memory cache instead to database.
  
 ## Purpose
  If yo have large data set to look up a specific data and do some processing with the data, use this cache.    
