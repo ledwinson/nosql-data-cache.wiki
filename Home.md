@@ -4,6 +4,8 @@ Welcome to the simple-nosql-cache wiki!
 
 _Do you access data from  database frequently to achieve a business process?_
 
+_Did you try fine tuning your databae/jpql many times and still code is not faster?_
+
 _Do you have a large file that you have to iterate and identify some records frequently?_
 
 Try this nosql-data-cache and this will simplify the look up.
