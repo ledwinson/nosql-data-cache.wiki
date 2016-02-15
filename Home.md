@@ -1,6 +1,17 @@
 Welcome to the simple-nosql-cache wiki!
 
 # A light weight data look up cache.
+
+
+_Do you access data from  database frequently to achieve a business process?_
+
+_Do you have a large file that you have to iterate and identify some records frequently?_
+
+Try this nosql-data-cache and this will simplify the look up.
+
+This API will help you to load and index the minimal data required to achieve a business process based on the look up queries.  
+
+Once you done with the cache,release the cache.
  
 ## Purpose
  If yo have large data set to look up a specific data and do some processing with the data, use this cache.    
