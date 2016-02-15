@@ -2,7 +2,6 @@ Welcome to the simple-nosql-cache wiki!
 
 # A light weight data look up cache.
 
-
 _Do you access data from  database frequently to achieve a business process?_
 
 _Do you have a large file that you have to iterate and identify some records frequently?_
@@ -27,3 +26,67 @@ This cache will keep the data by indexing it based on the look up queries and wi
  * Now write an interface extending `le.cache.bis.services.Snapshot`. Declare your queries here to look up data. All queries must start with "findBy". 
  * Now you can simple use this cache to look up any data you want using the above queries, no need to iterate through the records again and again.
  
+### As an example here I am loading data from a CSV file convert it to member obejcts and trying to look up members based on the queries defined in test snapshot.
+
+### Step1 Inject the cache dependency.
+
+    `@Autowired`
+    `private CacheService<Membership, TestSnapshot, Long> cacheService;`
+    
+    Here Membership is the entity [or DTO] for my data, TestSnapshot is the interface with look up queries and Long is the data type of primary key. Note that here I loaded data from CSV file and there is no primary key associated with it, so a Long field is created [memberId] and just incremented the numbers.
+    
+###  Load the complete data required to do the look up.
+
+        `final PrimaryKeyType<Long> keyType = new PrimaryKeyType<Long>(Long.class, "memberId", Membership.class);`
+        `final int hundred = 100;`
+        `cacheService.cache(new SampleDataSource(hundred ), false, keyType , TestSnapshot.class);`
+        
+        Note that if you have very large set of data, you can do this when the user logged in to your system in a different thread.
+        SampleDataSource is the implementation of DataSourceResolver<T> interface that can read a file [or database] and create a collection of membership objects. 
+    
+### Once the data is loaded the snapshot can be obtained. You can call this method any time, this is a blocking call.
+`final TestSnapshot snapshot = cacheService.getSnapshot();`
+
+### That's all, now look up your specific data,
+`final Membership memberFromCache = snapshot.findByMemberNumberAndTfn(1234, 10);`
+
+ //release snapshot after done with it.
+ `snapshot.release();`
+
+### TestSnapshot interface
+
+`import java.util.Date;`
+`import java.util.List;`
+
+`import le.cache.bis.services.Snapshot;`
+`import le.cache.bis.services.impl.data.Membership;`
+`import le.cache.util.Property;`
+`public interface TestSnapshot extends Snapshot {`
+
+    `Membership findByMemberNumberAndTfnAndDob(@Property("memberNumber") String memberNumber, `
+            `@Property("superFundGenEmprId") String tfn, @Property(value = "dob", on = "employee") Date dob);`
+
+    `Membership findByMemberNumberAndTfnForEmployer(@Property("memberNumber") String memberNumber,  @Property("superFundGenEmprId") String tfn);`
+    
+    `List<Membership> findByMemberNumberAndTfnForEmployerForDuplicates(@Property("memberNumber") String memberNumber,  @Property("superFundGenEmprId") String tfn);`
+`}`
+
+
+## SampleDataResolver Class
+
+`public class SampleDataSource implements DataSourceResolver<Membership>{`
+    `private final int size;`
+    
+    `public SampleDataSource(int size) {`
+        `this.size = size;`
+    `}`
+        
+    `@Override`
+    `public Collection<Membership> load() {`
+        `return getTestData();`
+    `}`
+    
+    `private Collection<Membership> getTestData() {`
+        `final List<Membership> members = csvUtil.getmembers();`
+    `}`
+    `}`
