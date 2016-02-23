@@ -2,6 +2,8 @@ Welcome to the simple-nosql-cache wiki!
 
 # A light weight data look up cache.
 
+_Process Criteria queries faster, in milliseconds_
+
 _Do you access data from  database frequently to achieve a business process?_
 
 _Did you try fine tuning your databae/jpql many times and still code is not faster?_
