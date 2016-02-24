@@ -1,5 +1,14 @@
 Welcome to the simple-nosql-cache wiki!
 
+Java version: JDK 7 or above.
+
+       <dependency>
+        <groupId>com.github.ledwinson</groupId>
+        <artifactId>nosql-data-cache</artifactId>
+        <version>1.0.0</version>
+    </dependency>
+
+
 # A light weight data look up cache.
 
 _Process Criteria queries faster, in milliseconds_
