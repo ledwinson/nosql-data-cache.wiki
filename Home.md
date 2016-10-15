@@ -64,7 +64,7 @@ This cache will keep the data by indexing it based on the look up queries and wi
 `final TestSnapshot snapshot = cacheService.getSnapshot();`
 
 ### That's all, now look up your specific data,
-`final Membership memberFromCache = snapshot.findByMemberNumberAndTfn(1234, 10);`
+`final Membership memberFromCache = snapshot.findSchoolChidrenByDeptNumberAndRole(1234, 10);`
 
  //release snapshot after done with it.
  `snapshot.release();`
