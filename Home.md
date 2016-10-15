@@ -53,7 +53,7 @@ This cache will keep the data by indexing it based on the look up queries and wi
     
 ###  Load the complete data required to do the look up.
 
-        `final PrimaryKeyType<Long> keyType = new PrimaryKeyType<Long>(Long.class, "memberId", Membership.class);`
+        `final PrimaryKeyType<Long> keyType = new PrimaryKeyType<Long>(Long.class, "rollnumber", Student.class);`
         `final int hundred = 100;`
         `cacheService.cache(new SampleDataSource(hundred ), false, keyType , TestSnapshot.class);`
         
